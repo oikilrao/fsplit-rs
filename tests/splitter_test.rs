@@ -21,6 +21,12 @@ fn reports_dangling_escape() {
 }
 
 #[test]
+fn reports_unclosed_quote_line() {
+    let err = split_record("\"still open", ',', 11).unwrap_err();
+    assert_eq!(err, SplitError::UnclosedQuote { line: 11 });
+}
+
+#[test]
 fn round_trips_quoted_fields() {
     let original = vec!["a,1".to_string(), "b\"2".to_string(), "plain".to_string()];
     let quoted: Vec<String> = original.iter().map(|f| quote_field(f, ',')).collect();
